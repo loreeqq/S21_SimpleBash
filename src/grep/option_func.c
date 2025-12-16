@@ -51,12 +51,14 @@ void o_flag(const Flags *flags, char *str, regex_t *regex, int string_number,
 
     if (!flags->h && flags->files_count > 1 && flags->n) {
       printf("%s:%d:%.*s\n", filename, string_number,
-             (int)(left_match.rm_eo - left_match.rm_so), ptr + left_match.rm_so);
+             (int)(left_match.rm_eo - left_match.rm_so),
+             ptr + left_match.rm_so);
     } else if (!flags->h && flags->files_count > 1) {
       printf("%s:%.*s\n", filename, (int)(left_match.rm_eo - left_match.rm_so),
              ptr + left_match.rm_so);
     } else if (flags->n) {
-      printf("%d:%.*s\n", string_number, (int)(left_match.rm_eo - left_match.rm_so),
+      printf("%d:%.*s\n", string_number,
+             (int)(left_match.rm_eo - left_match.rm_so),
              ptr + left_match.rm_so);
     } else {
       printf("%.*s\n", (int)(left_match.rm_eo - left_match.rm_so),
